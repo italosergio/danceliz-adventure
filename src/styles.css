@@ -67,3 +67,30 @@ h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 900; font-style: italic; te
 .card p { color: #d8d2c6; font-size: 15px; flex: 1; }
 .card .btn { text-align: center; }
 
+.passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; max-width: 1100px; margin-top: 34px; }
+.passo { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 12px 34px rgba(60,40,10,.08); }
+.passo strong { font-family: Archivo; font-size: 52px; font-weight: 900; font-style: italic; color: var(--laranja); }
+.passo h3 { margin: 8px 0; font-size: 21px; }
+
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 30px; }
+.galeria button { border: none; padding: 0; cursor: pointer; border-radius: 16px; overflow: hidden; background: none; }
+.galeria img { height: 210px; width: 100%; object-fit: cover; transition: transform .3s ease; }
+.galeria button:hover img { transform: scale(1.06); }
+.lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.92); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; cursor: pointer; }
+.lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 14px; }
+.lightbox span { color: #fff; font-size: 14px; }
+
+.contato { align-items: center; }
+.contato-logo { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
+.contato-conteudo p { font-size: 18px; line-height: 1.7; margin: 16px 0 28px; }
+
+footer { background: var(--preto); color: #fff; text-align: center; padding: 48px 5vw 110px; }
+footer img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; }
+footer .miudo { color: #b9b2a4; font-size: 14px; margin-top: 6px; }
+
+.whats-flutuante { position: fixed; right: 20px; bottom: 20px; z-index: 80; width: 60px; height: 60px; border-radius: 50%;
+  background: #25d366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 28px rgba(37,211,102,.45); transition: transform .18s ease; }
+.whats-flutuante:hover { transform: scale(1.08); }
+

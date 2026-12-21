@@ -1,12 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { empresa, passeios, galeria, whatsMsg } from './data/site.js';
 
 const wa = (t) => whatsMsg(t || 'Olá! Quero informações sobre os passeios da Danceliz Adventure.');
 
 function Header() {
   const [aberto, setAberto] = useState(false);
+  const [rolado, setRolado] = useState(false);
+
+  useEffect(() => {
+    const aoRolar = () => setRolado(window.scrollY > 24);
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
+
   return (
-    <header className="header">
+    <header className={rolado || aberto ? 'header rolado' : 'header'}>
       <a className="marca" href="#inicio">
         <img src="/images/logo-danceliz.webp" alt="Logo Danceliz Adventure" />
         <span>DANCELIZ<em>ADVENTURE</em></span>

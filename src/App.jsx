@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { whatsMsg } from './data/site.js';
+import { passeios, whatsMsg } from './data/site.js';
 
 const wa = (t) => whatsMsg(t || 'Olá! Quero informações sobre os passeios da Danceliz Adventure.');
 
@@ -47,12 +47,68 @@ function Hero() {
   );
 }
 
+function Sobre() {
+  return (
+    <section className="secao" id="sobre">
+      <div className="sobre-grid">
+        <div>
+          <p className="kicker escuro">Quem somos</p>
+          <h2>Agência de turismo de Barreirinhas, <span>feita por quem vive os Lençóis</span></h2>
+          <p>A Danceliz Adventure fica em Barreirinhas, portal de entrada do Parque Nacional dos
+            Lençóis Maranhenses. Oferecemos todos os passeios do roteiro turístico — e também os
+            alternativos, para quem quer sair do óbvio.</p>
+          <p>Do clássico Lagoa Azul ao quadriciclo nos Pequenos Lençóis, da lancha pelo Rio
+            Preguiças à expedição para Santo Amaro: a gente organiza passeio, transfer e
+            hospedagem num roteiro só, do seu jeito.</p>
+          <ul className="lista-check">
+            <li>Experiências e expedições guiadas</li>
+            <li>Transfers e hospedagem organizados</li>
+            <li>Roteiros personalizados para seu grupo</li>
+            <li>Atendimento direto no WhatsApp, todos os dias</li>
+          </ul>
+        </div>
+        <div className="sobre-foto">
+          <img src="/images/por-do-sol-rio.webp" alt="Pôr do sol no Rio Preguiças" />
+          <img className="sobre-logo" src="/images/logo-danceliz.webp" alt="Danceliz Adventure" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Passeios() {
+  return (
+    <section className="secao escura" id="passeios">
+      <p className="kicker">Experiências</p>
+      <h2>Passeios para <span>todos os ritmos</span></h2>
+      <p className="secao-texto">Escolha o circuito e chame no WhatsApp: confirmamos data, horário de saída
+        e o melhor roteiro para o nível das lagoas na sua viagem.</p>
+      <div className="cards">
+        {passeios.map((p) => (
+          <article className="card" key={p.nome}>
+            <img src={p.img} alt={p.nome} loading="lazy" />
+            <div className="card-corpo">
+              <span className="tag">{p.tag}</span>
+              <h3>{p.nome}</h3>
+              <p>{p.texto}</p>
+              <a className="btn btn-laranja" target="_blank" rel="noreferrer"
+                 href={wa(`Olá! Quero informações e disponibilidade do passeio ${p.nome}.`)}>Consultar datas</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <>
       <Header />
       <main>
         <Hero />
+        <Sobre />
+        <Passeios />
       </main>
     </>
   );

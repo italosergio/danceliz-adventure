@@ -1,0 +1,6 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --preto:#0c0c0e; --laranja:#f5821f; --laranja2:#ffb347; --areia:#faf3e7; --texto:#1c1a17; }
+html { scroll-behavior: smooth; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--texto); background: var(--areia); }
+h1,h2,h3,.marca span { font-family: Archivo, Inter, sans-serif; }
+img { display: block; max-width: 100%; }
